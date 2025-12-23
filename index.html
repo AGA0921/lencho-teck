@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Lencho tech | Portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- EMBEDDED CSS -->
+<style>
+:root{
+    --primary:#ff3d81;
+    --bg-dark:#0b0f1a;
+    --bg-light:#f5f5f5;
+    --text-light:#cbd5f5;
+    --text-dark:#111;
+    --card-bg:#111;
+    --card-bg-light:#eee;
+}
+
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI",system-ui,sans-serif;}
+body{background:var(--bg-dark);color:#fff;line-height:1.6;transition:all 0.4s ease;scroll-behavior:smooth;}
+.container{width:90%;max-width:1200px;margin:auto;}
+header{padding:20px 0;position:sticky;top:0;background:var(--bg-dark);z-index:100;}
+.nav{display:flex;justify-content:space-between;align-items:center;}
+.logo{font-size:22px;font-weight:700;color:var(--primary);}
+.nav a{margin-left:20px;text-decoration:none;color:var(--text-light);font-size:15px;transition:color 0.3s;}
+.nav a:hover{color:var(--primary);}
+.toggle-btn{cursor:pointer;font-size:20px;margin-left:15px;}
+
+/* HERO */
+.hero{min-height:90vh;display:flex;align-items:center;background:linear-gradient(135deg,#0b0f1a,#1b1035,#0b0f1a);}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;}
+.hero h4{color:var(--primary);letter-spacing:1px;margin-bottom:10px;}
+.hero h1{font-size:48px;line-height:1.2;}
+.hero h1 span{color:var(--primary);}
+.hero p{margin:20px 0;color:var(--text-light);max-width:500px;}
+.btn{display:inline-block;padding:12px 26px;border-radius:30px;text-decoration:none;font-weight:600;margin-right:15px;}
+.btn-primary{background:var(--primary);color:#fff;}
+.btn-outline{border:2px solid var(--primary);color:var(--primary);}
+.profile-box{width:320px;height:380px;margin:auto;padding:6px;border-radius:25px;background:linear-gradient(135deg,#ff3d81,#7c4dff,#00d4ff);}
+.profile img{width:100%;height:100%;object-fit:cover;border-radius:20px;}
+
+/* ABOUT */
+.about{padding:90px 0;background:#0f1629;}
+.about h2{text-align:center;font-size:32px;margin-bottom:15px;}
+.about p{max-width:700px;margin:0 auto;text-align:center;color:var(--text-light);font-size:17px;}
+
+/* SKILLS */
+.skills{padding:80px 0;}
+.skills h2{text-align:center;font-size:32px;margin-bottom:20px;}
+.skill-bar{margin:15px 0;background:var(--card-bg);border-radius:20px;overflow:hidden;}
+.skill-fill{height:20px;width:0;background:var(--primary);border-radius:20px;text-align:right;padding-right:10px;color:#fff;line-height:20px;transition:width 1s ease;}
+.skill-name{margin-bottom:5px;}
+
+/* PROJECTS */
+.projects{padding:90px 0;background:#0f1629;}
+.projects h2{text-align:center;font-size:32px;margin-bottom:20px;}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:25px;max-width:1000px;margin:auto;}
+.project-card{position:relative;background:var(--card-bg);overflow:hidden;border-radius:15px;cursor:pointer;transition:all 0.3s ease;}
+.project-card img{width:100%;display:block;transition:transform 0.4s ease;}
+.project-card:hover img{transform:scale(1.08);}
+.project-card-overlay{position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);color:#fff;opacity:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;transition:opacity 0.4s ease;}
+.project-card:hover .project-card-overlay{opacity:1;}
+.project-card-overlay h3{margin-bottom:5px;}
+.project-card-overlay p{font-size:14px;max-width:90%;}
+
+/* CONTACT */
+.contact{padding:90px 0;}
+.contact h2{text-align:center;font-size:32px;margin-bottom:20px;}
+.contact form{max-width:500px;margin:auto;display:flex;flex-direction:column;}
+.contact input, .contact textarea{padding:12px;margin-bottom:15px;border-radius:10px;border:1px solid #444;background:#111;color:#fff;}
+.contact button{padding:12px;border:none;background:var(--primary);color:#fff;font-weight:600;border-radius:30px;cursor:pointer;transition:all 0.3s ease;}
+.contact button:hover{background:linear-gradient(135deg,#ff3d81,#7c4dff,#00d4ff);}
+
+Lencho Ahmed, [12/21/2025 5:04 AM]
+/* SOCIAL & CV */
+.social-links{text-align:center;margin:25px 0;}
+.social-links a{margin:0 10px;color:var(--text-light);text-decoration:none;font-size:22px;transition:color 0.3s;}
+.social-links a:hover{color:var(--primary);}
+.cv-btn{text-align:center;margin-top:15px;}
+.cv-btn a{display:inline-block;padding:12px 26px;border-radius:30px;background:var(--primary);color:#fff;text-decoration:none;font-weight:600;transition:all 0.3s;}
+.cv-btn a:hover{background:linear-gradient(135deg,#ff3d81,#7c4dff,#00d4ff);}
+
+/* FOOTER */
+footer{padding:30px 0;text-align:center;background:#0f1629;color:#cbd5f5;transition:all 0.4s ease;}
+
+/* ANIMATION */
+.animate{opacity:0;transform:translateY(40px);transition:all 0.9s ease;}
+.animate.show{opacity:1;transform:translateY(0);}
+
+/* RESPONSIVE */
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;text-align:center;}.hero h1{font-size:36px;}.profile-box{width:260px;height:320px;}}
+</style>
+
+<!-- FONT AWESOME -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="container nav">
+        <div class="my logo.jpg" alt="lencho tech">Lencho tech</div>
+        <div>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Portfolio</a>
+            <a href="#contact">Contact</a>
+            <span class="toggle-btn" id="toggle-dark"><i class="fas fa-moon"></i></span>
+        </div>
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="container hero-grid">
+        <div class="animate">
+            <h4>HELLO, WELCOME</h4>
+            <h1>I’m Lencho tech <br><span>Full Stack Developer</span></h1>
+            <p>I build modern, clean, and responsive websites using HTML, CSS, JS, Python, and Django. Available for freelance and job opportunities.</p>
+            <a href="#contact" class="btn btn-primary">Hire Me</a>
+            <a href="#projects" class="btn btn-outline">My Portfolio</a>
+        </div>
+        <div class="profile-box animate">
+            <div class="profile">
+                <img src="d:\suraa\my photo.jpg" alt="Profile">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about animate" id="about">
+    <div class="container">
+        <h2>About Me</h2>
+        <p>I am an intermediate Full Stack Web Developer with experience in building responsive and user-friendly web applications. I enjoy solving problems, learning new technologies, and working on real-world projects. My goal is to grow professionally and deliver high-quality digital solutions.</p>
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills animate" id="skills">
+    <div class="container">
+        <h2>Skills</h2>
+        <div class="skill-name">HTML</div>
+        <div class="skill-bar"><div class="skill-fill" data-percent="90%">90%</div></div>
+        <div class="skill-name">CSS</div>
+        <div class="skill-bar"><div class="skill-fill" data-percent="85%">85%</div></div>
+        <div class="skill-name">JavaScript</div>
+        <div class="skill-bar"><div class="skill-fill" data-percent="80%">80%</div></div>
+        <div class="skill-name">Python</div>
+        <div class="skill-bar"><div class="skill-fill" data-percent="75%">75%</div></div>
+        <div class="skill-name">Django</div>
+        <div class="skill-bar"><div class="skill-fill" data-percent="70%">70%</div></div>
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects animate" id="projects">
+    <div class="container">
+        <h2>Projects</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <img src="d:\suraa\AGA.jpg" alt="Portfolio">
+
+<div class="project-card-overlay">
+                    <h3>Portfolio Website</h3>
+                    <p>Personal developer portfolio using HTML, CSS, and JS.</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <img src="d:\suraa\project AGA.jpg" alt="Business">
+                <div class="project-card-overlay">
+                    <h3>Business Website</h3>
+                    <p>Responsive website for small businesses using modern CSS techniques.</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <img src="d:\suraa\projec back.jpg" alt="Django">
+                <div class="project-card-overlay">
+                    <h3>Django Backend</h3>
+                    <p>Backend project using Django framework and SQLite database.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact animate" id="contact">
+    <div class="container">
+        <h2>Contact Me</h2>
+        <form id="contact-form">
+            <input type="text" placeholder="Your Name" name="name" required>
+            <input type="email" placeholder="Your Email" name="email" required>
+            <textarea rows="5" placeholder="Your Message" name="message" required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+
+        <div class="social-links">
+            <a href="lencho-ahmed-4a850136b" target="_blank"><i class="fab fa-linkedin"></i></a>
+            <a href="@lench34" target="_blank"><i class="telegram"></i></a>
+        </div>
+
+        <div class="cv-btn">
+            <a href="Lencho Ahmed_cv.pdf" download>Download CV</a>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2025 Lencho tech | All Rights Reserved</p>
+</footer>
+
+<!-- JS -->
+<script src="d:\suraa\my photo.jpg.net/npm/lenchoa391@gmail.com.js"></script>
+<script>
+// EmailJS init
+emailjs.init("lenchoa391@gmail.com.js");
+
+// Animate skills
+window.addEventListener("scroll", ()=>{
+    const skills = document.querySelectorAll(".skill-fill");
+    skills.forEach(skill=>{
+        const rect = skill.getBoundingClientRect();
+        if(rect.top < window.innerHeight-50){ skill.style.width = skill.getAttribute("data-percent"); }
+    });
+});
+
+// Animate on scroll
+const animatedItems = document.querySelectorAll(".animate");
+const observer = new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{ if(entry.isIntersecting){ entry.target.classList.add("show"); } });
+},{ threshold:0.2 });
+animatedItems.forEach(item=>observer.observe(item));
+
+// Contact form
+document.getElementById("contact-form").addEventListener("submit", function(e){
+    e.preventDefault();
+    emailjs.sendForm("YOUR_SERVICE_ID","YOUR_TEMPLATE_ID",this)
+    .then(()=>{alert("Message sent successfully!");this.reset();})
+    .catch(err=>{alert("Error sending message: "+err);});
+});
+
+// Dark/Light mode toggle
+const toggleBtn = document.getElementById("toggle-dark");
+toggleBtn.addEventListener("click", ()=>{
+    if(document.body.style.backgroundColor === "rgb(11, 15, 26)"){
+        document.body.style.backgroundColor = "var(--bg-light)";
+        document.body.style.color = "var(--text-dark)";
+        toggleBtn.innerHTML = '<i class="fas fa-sun"></i>';
+    }else{
+        document.body.style.backgroundColor = "var(--bg-dark)";
+        document.body.style.color = "#fff";
+        toggleBtn.innerHTML = '<i class="fas fa-moon"></i>';
+    }
+});
+</script>
+</body>
+</html>
